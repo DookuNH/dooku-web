@@ -264,12 +264,20 @@
     .team-grid figure { position:relative; border-radius:22px; overflow:hidden; border:1px solid var(--border); }
     .team-grid img { width:100%; height:100%; object-fit:cover; aspect-ratio:3/4; transition:transform .6s ease; }
     .team-grid figure:hover img { transform:scale(1.04); }
+    .team-grid .team-wide { grid-column:1 / -1; }
+    .team-grid .team-wide img { aspect-ratio:16/10; object-position:center; }
     .team-grid figcaption { position:absolute; left:0; right:0; bottom:0; padding:2.5rem 1.1rem 1rem; background:linear-gradient(transparent,rgba(0,0,0,.78)); font-size:.86rem; font-weight:700; }
     .team-grid figcaption span { display:block; font-size:.72rem; font-weight:600; color:var(--dim); }
 
     /* ── INSTAGRAM ── */
     .ig-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap; }
-    .ig-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:2.6rem; }
+    .ig-carousel { position:relative; margin-top:2.6rem; }
+    .ig-track { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; padding:.3rem 0 .6rem; }
+    .ig-track::-webkit-scrollbar { display:none; }
+    .ig-track .ig-card { flex:0 0 calc((100% - 3rem) / 4); scroll-snap-align:start; }
+    .ig-nav { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:46px; height:46px; border-radius:50%; border:1px solid var(--border); background:rgba(30,29,27,.85); backdrop-filter:blur(8px); color:var(--cream); font-size:1.6rem; line-height:1; cursor:pointer; display:grid; place-items:center; transition:background .2s, opacity .2s; }
+    .ig-nav:hover { background:var(--red); }
+    .ig-prev { left:-1.4rem; } .ig-next { right:-1.4rem; }
     .ig-card { position:relative; aspect-ratio:9/16; border-radius:18px; overflow:hidden; text-decoration:none; color:var(--cream); background:var(--dark2); border:1px solid var(--border); display:flex; flex-direction:column; justify-content:flex-end; transition:transform .3s, border-color .3s; }
     .ig-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
     .ig-card:hover { transform:translateY(-4px); border-color:rgba(220,70,51,.6); }
@@ -335,7 +343,8 @@
       .team-grid { grid-template-columns:1fr 1fr; }
       .team-grid figure:first-child { grid-column:1 / -1; }
       .team-grid figure:first-child img { aspect-ratio:4/3; }
-      .ig-grid { grid-template-columns:1fr 1fr; }
+      .ig-track .ig-card { flex-basis:calc((100% - 2rem) / 2.6); }
+      .ig-prev { left:.3rem; } .ig-next { right:.3rem; }
       .audit-wrap { padding:2.8rem 1.6rem; }
       .why-photo { order:-1; }
       .why-photo img { aspect-ratio:4/3; }
@@ -356,6 +365,8 @@
       .rubros { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-6vw; padding-right:6vw; padding-bottom:.3rem; }
       .rubros::-webkit-scrollbar { display:none; }
       .rubro { white-space:nowrap; flex-shrink:0; }
+      .ig-track .ig-card { flex-basis:62%; }
+      .ig-nav { display:none; }
     }
   </style>
 </head>
@@ -649,6 +660,7 @@
       <figure class="reveal"><img src="img/equipo-oficina-sm.webp" srcset="img/equipo-oficina-sm.webp 640w, img/equipo-oficina.webp 1200w" sizes="(max-width:960px) 92vw, 460px" width="640" height="853" alt="Equipo Dooku en la oficina" loading="lazy"><figcaption>Nuestra oficina<span>Donde pasa la magia</span></figcaption></figure>
       <figure class="reveal d1"><img src="img/equipo-meli-sm.webp" srcset="img/equipo-meli-sm.webp 640w, img/equipo-meli.webp 960w" sizes="(max-width:960px) 46vw, 360px" width="640" height="853" alt="Equipo Dooku en Mercado Libre" loading="lazy"><figcaption>En Mercado Libre<span>Consultora Certificada Gold</span></figcaption></figure>
       <figure class="reveal d2"><img src="img/equipo-meli-experience-sm.webp" srcset="img/equipo-meli-experience-sm.webp 640w, img/equipo-meli-experience.webp 1200w" sizes="(max-width:960px) 46vw, 360px" width="640" height="853" alt="Equipo Dooku en Mercado Libre Experience" loading="lazy"><figcaption>Mercado Libre Experience<span>Siempre actualizados</span></figcaption></figure>
+      <figure class="reveal team-wide"><img src="img/equipo-evento-sm.webp" srcset="img/equipo-evento-sm.webp 800w, img/equipo-evento.webp 1600w" sizes="(max-width:960px) 92vw, 1200px" width="800" height="500" alt="El equipo completo de Dooku en un evento de Mercado Libre" loading="lazy"><figcaption>El equipo completo<span>En los eventos de Mercado Libre</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -664,11 +676,10 @@
       </div>
       <a href="https://www.instagram.com/dooku.latam/" target="_blank" rel="noopener" class="ig-follow reveal d1">📸 Seguinos en @dooku.latam</a>
     </div>
-    <div class="ig-grid">
-      <a class="ig-card reveal" href="https://www.instagram.com/reel/DbtHJ1MDv-K/" target="_blank" rel="noopener" aria-label="Ver reel: Así auditamos tu cuenta"><img src="img/reel-DbtHJ1MDv-K.webp" alt="" loading="lazy" width="480" height="853"><span class="ig-play">▶</span><span class="ig-meta"><b>Así auditamos tu cuenta</b>Proceso</span></a>
-      <a class="ig-card reveal d1" href="https://www.instagram.com/reel/DbofVbViN9I/" target="_blank" rel="noopener" aria-label="Ver reel: Qué hacemos con una cuenta nueva"><img src="img/reel-DbofVbViN9I.webp" alt="" loading="lazy" width="480" height="853"><span class="ig-play">▶</span><span class="ig-meta"><b>Qué hacemos con una cuenta nueva</b>Onboarding</span></a>
-      <a class="ig-card reveal d2" href="https://www.instagram.com/reel/DbdaZmRCVpr/" target="_blank" rel="noopener" aria-label="Ver reel: Top 10 accionables para vender en MELI"><img src="img/reel-DbdaZmRCVpr.webp" alt="" loading="lazy" width="480" height="853"><span class="ig-play">▶</span><span class="ig-meta"><b>Top 10 accionables para vender en MELI</b>Tips</span></a>
-      <a class="ig-card reveal d3" href="https://www.instagram.com/reel/DaDl0OGin1r/" target="_blank" rel="noopener" aria-label="Ver reel: Vender en MELI no se trata de precio"><img src="img/reel-DaDl0OGin1r.webp" alt="" loading="lazy" width="480" height="853"><span class="ig-play">▶</span><span class="ig-meta"><b>Vender en MELI no se trata de precio</b>+89 mil vistas</span></a>
+    <div class="ig-carousel reveal">
+      <button class="ig-nav ig-prev" aria-label="Reels anteriores">‹</button>
+      <div class="ig-track" tabindex="0" aria-label="Reels de Instagram de Dooku"></div>
+      <button class="ig-nav ig-next" aria-label="Reels siguientes">›</button>
     </div>
   </div>
 </section>
@@ -802,6 +813,39 @@
                       .catch(function () { window.open(URL_CAL, '_blank'); });
       });
     });
+  })();
+
+  // ── Reels de Instagram: carrusel que avanza solo (pausa al pasar el mouse o tocar) ──
+  (function () {
+    var REELS = [
+      ['DaDl0OGin1r','Vender en MELI no se trata de precio'],['DbtHJ1MDv-K','Así auditamos tu cuenta'],
+      ['DbofVbViN9I','Qué hacemos con una cuenta nueva'],['DbdaZmRCVpr','Top 10 accionables para vender en MELI'],
+      ['DghydNXhlwm',''],['DgaTMFjRA0N',''],['DgXopspRhkD',''],['Da6SOwPCRI6',''],['Db9I_LtC3e3',''],
+      ['DbwOLfhi90e',''],['DbMJwUDCbD_',''],['DbJryVERctZ',''],['Dayc1texIhZ',''],['DaWCayxiw3N',''],
+      ['DaRHjjYCxN-',''],['DZ_Gd0Mi84z',''],['DZx7eMXCm3x',''],['DZqPjLIit-X','']
+    ];
+    var wrap = document.querySelector('.ig-carousel'); if (!wrap) return;
+    var track = wrap.querySelector('.ig-track');
+    track.innerHTML = REELS.map(function (r) {
+      return '<a class="ig-card" href="https://www.instagram.com/reel/' + r[0] + '/" target="_blank" rel="noopener" aria-label="Ver reel en Instagram' + (r[1] ? ': ' + r[1] : '') + '">' +
+        '<img src="img/reel-' + r[0] + '.webp" alt="" loading="lazy" width="480" height="853">' +
+        '<span class="ig-play">▶</span><span class="ig-meta"><b>' + (r[1] || 'Ver en Instagram') + '</b>@dooku.latam</span></a>';
+    }).join('');
+    function step() { var c = track.querySelector('.ig-card'); return c ? c.getBoundingClientRect().width + 16 : 300; }
+    function go(dir) {
+      var max = track.scrollWidth - track.clientWidth - 4;
+      if (dir > 0 && track.scrollLeft >= max) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: max });
+      else track.scrollBy({ left: dir * step() });
+    }
+    wrap.querySelector('.ig-next').addEventListener('click', function () { go(1); });
+    wrap.querySelector('.ig-prev').addEventListener('click', function () { go(-1); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var paused = false, visible = false;
+    ['mouseenter','touchstart','focusin'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ['mouseleave','focusout'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = false; }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
+    setInterval(function () { if (!paused && visible && !document.hidden) go(1); }, 3500);
   })();
 
   // ══ CONVERSIONES (dataLayer → GTM) ══
