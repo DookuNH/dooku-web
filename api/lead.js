@@ -13,11 +13,11 @@ const crypto = require('crypto');
 
 const P1 = ['si', 'no'];
 const P2 = ['sin_mercadolider', 'mercadolider', 'gold', 'platinum'];
-const P3 = ['menos_6m', '6m_10m', '10m_20m', 'mas_20m'];
+const P3 = ['menos_6m', '6m_20m', '20m_60m', 'mas_60m'];
 const P4 = ['20k_45k', '45k_80k', 'mas_80k'];
 const P5 = ['10_50', '50_200', 'mas_200'];
 const PASOS = ['intro', 'p1', 'p2', 'p3', 'p4', 'p5'];
-const NIVEL = { mas_20m: 'A+', '10m_20m': 'A', '6m_10m': 'B' };
+const NIVEL = { mas_60m: 'A+', '20m_60m': 'A', '6m_20m': 'B' };
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
 
 const str = (v, max = 300) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : undefined);

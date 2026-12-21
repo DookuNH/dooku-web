@@ -148,9 +148,9 @@
     <p class="hint">Un promedio aproximado de los últimos meses.</p>
     <div class="opts" data-q="p3">
       <button class="opt" data-v="menos_6m"><span class="ic">📉</span>Menos de $6M</button>
-      <button class="opt" data-v="6m_10m"><span class="ic">📊</span>Entre $6M y $10M</button>
-      <button class="opt" data-v="10m_20m"><span class="ic">📈</span>Entre $10M y $20M</button>
-      <button class="opt" data-v="mas_20m"><span class="ic">🚀</span>Más de $20M</button>
+      <button class="opt" data-v="6m_20m"><span class="ic">📊</span>Entre $6M y $20M</button>
+      <button class="opt" data-v="20m_60m"><span class="ic">📈</span>Entre $20M y $60M</button>
+      <button class="opt" data-v="mas_60m"><span class="ic">🚀</span>Más de $60M</button>
     </div>
     <button class="back" data-back>← Volver</button>
   </section>
@@ -226,11 +226,11 @@
   var WA = '5491166136416';
   var LABELS = {
     p2: { sin_mercadolider: 'Sin MercadoLíder', mercadolider: 'MercadoLíder', gold: 'MercadoLíder Gold', platinum: 'MercadoLíder Platinum' },
-    p3: { menos_6m: 'Menos de $6M por mes', '6m_10m': 'Entre $6M y $10M por mes', '10m_20m': 'Entre $10M y $20M por mes', mas_20m: 'Más de $20M por mes' },
+    p3: { menos_6m: 'Menos de $6M por mes', '6m_20m': 'Entre $6M y $20M por mes', '20m_60m': 'Entre $20M y $60M por mes', mas_60m: 'Más de $60M por mes' },
     p4: { '20k_45k': 'Entre $20.000 y $45.000', '45k_80k': 'Entre $45.000 y $80.000', mas_80k: 'Más de $80.000' },
     p5: { '10_50': 'Entre 10 y 50', '50_200': 'Entre 50 y 200', mas_200: 'Más de 200' }
   };
-  var NIVEL = { mas_20m: 'A+', '10m_20m': 'A', '6m_10m': 'B' };
+  var NIVEL = { mas_60m: 'A+', '20m_60m': 'A', '6m_20m': 'B' };
   var PROGRESS = { intro: 0, p1: 15, p3: 35, p2: 55, p4: 72, p5: 88, ok: 100, no: 100 };
 
   // ── Sesión + UTMs (se guardan para todo el recorrido) ──

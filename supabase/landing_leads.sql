@@ -11,7 +11,7 @@ create table if not exists public.landing_leads (
     ultimo_paso     text,                        -- intro / p1 / p2 / p3 / resultado
     p1_cuenta       text check (p1_cuenta in ('si', 'no')),
     p2_reputacion   text check (p2_reputacion in ('sin_mercadolider', 'mercadolider', 'gold', 'platinum')),
-    p3_facturacion  text check (p3_facturacion in ('menos_6m', '6m_10m', '10m_20m', 'mas_20m')),
+    p3_facturacion  text check (p3_facturacion in ('menos_6m', '6m_20m', '20m_60m', 'mas_60m')),
     p4_ticket       text check (p4_ticket in ('20k_45k', '45k_80k', 'mas_80k')),
     p5_skus         text check (p5_skus in ('10_50', '50_200', 'mas_200')),
     nivel           text check (nivel in ('A+', 'A', 'B', 'no_calificado')),
