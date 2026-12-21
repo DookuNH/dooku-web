@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diagnóstico gratis de tu cuenta de Mercado Libre | Dooku</title>
+  <meta name="description" content="Respondé 3 preguntas y un especialista de Dooku, Consultora Certificada Gold de Mercado Libre, analiza tu cuenta gratis.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1E1D1B">
+  <meta property="og:title" content="Diagnóstico gratis de tu cuenta de Mercado Libre | Dooku">
+  <meta property="og:description" content="Respondé 3 preguntas y un especialista analiza tu cuenta gratis.">
+  <meta property="og:image" content="https://www.dooku.com.ar/img/og.jpg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel (solo landing de pauta) -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '990227897313278');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=990227897313278&ev=PageView&noscript=1" alt=""></noscript>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VYQXGVWB38"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VYQXGVWB38');</script>
+
+  <style>
+    :root { --dark:#1E1D1B; --dark2:#262522; --red:#DC4633; --cream:#F1EAE6; --green:#25D366; --gold:#F5C518;
+            --dim:rgba(241,234,230,.62); --border:rgba(241,234,230,.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; }
+    body { background:var(--dark); color:var(--cream); font-family:'Inter',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+    body::before { content:""; position:fixed; top:-30%; left:50%; transform:translateX(-50%); width:900px; height:900px; background:radial-gradient(circle, rgba(220,70,51,.16) 0%, transparent 60%); pointer-events:none; z-index:0; }
+    .shell { position:relative; z-index:1; min-height:100%; display:flex; flex-direction:column; max-width:560px; margin:0 auto; padding:1.2rem 1.25rem 2rem; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.6rem; }
+    header img { height:28px; width:auto; display:block; filter:invert(1); }
+    .gold-pill { display:inline-flex; align-items:center; gap:.35rem; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.4rem .7rem; border-radius:100px; border:1px solid rgba(245,197,24,.35); color:var(--gold); background:rgba(245,197,24,.06); }
+
+    .progress { height:4px; border-radius:4px; background:rgba(241,234,230,.08); overflow:hidden; margin-bottom:1.8rem; opacity:0; transition:opacity .3s; }
+    .progress.on { opacity:1; }
+    .progress i { display:block; height:100%; width:0; background:var(--red); border-radius:4px; transition:width .45s ease; }
+
+    .step { display:none; animation:in .4s ease both; }
+    .step.active { display:block; }
+    @keyframes in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+    .kicker { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin-bottom:.7rem; }
+    h1 { font-size:clamp(2rem,8vw,2.7rem); font-weight:900; line-height:1.06; letter-spacing:-.025em; margin-bottom:1rem; }
+    h1 em, h2 em { font-style:normal; color:var(--red); }
+    h2 { font-size:clamp(1.45rem,6vw,1.85rem); font-weight:900; line-height:1.15; letter-spacing:-.02em; margin-bottom:.5rem; }
+    .lead { color:var(--dim); font-size:1.02rem; margin-bottom:1.6rem; }
+    .hint { color:var(--dim); font-size:.9rem; margin-bottom:1.4rem; }
+
+    .gets { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.8rem; }
+    .gets li { display:flex; gap:.75rem; align-items:flex-start; font-size:.94rem; }
+    .gets b { font-weight:800; }
+    .gets .ck { flex:0 0 24px; height:24px; border-radius:8px; display:grid; place-items:center; background:rgba(220,70,51,.16); color:var(--red); font-size:.8rem; font-weight:900; margin-top:.05rem; }
+
+    .btn { display:flex; width:100%; justify-content:center; align-items:center; gap:.55rem; font:800 1.05rem 'Inter',sans-serif; color:#fff; background:var(--red); border:none; border-radius:14px; padding:1.1rem 1.2rem; cursor:pointer; text-decoration:none; box-shadow:0 12px 30px rgba(220,70,51,.32); transition:transform .15s, box-shadow .2s; }
+    .btn:active { transform:scale(.98); }
+    .btn.wa { background:var(--green); color:#0b2e17; box-shadow:0 12px 30px rgba(37,211,102,.28); }
+    .btn svg { width:22px; height:22px; flex:0 0 auto; }
+    .meta-line { text-align:center; font-size:.8rem; color:var(--dim); margin-top:.8rem; }
+
+    .proof { margin-top:2rem; padding-top:1.4rem; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; text-align:center; }
+    .proof b { display:block; font-size:1.35rem; font-weight:900; }
+    .proof b i { font-style:normal; color:var(--red); }
+    .proof span { font-size:.7rem; color:var(--dim); line-height:1.3; display:block; }
+    .brands { margin-top:1.3rem; font-size:.78rem; color:var(--dim); text-align:center; line-height:1.7; }
+    .brands strong { color:rgba(241,234,230,.85); font-weight:700; }
+
+    .opts { display:flex; flex-direction:column; gap:.7rem; }
+    .opt { display:flex; align-items:center; gap:.9rem; width:100%; text-align:left; font:700 1rem 'Inter',sans-serif; color:var(--cream); background:rgba(241,234,230,.045); border:1.5px solid var(--border); border-radius:14px; padding:1.05rem 1.1rem; cursor:pointer; transition:border-color .2s, background .2s, transform .15s; }
+    .opt:hover { border-color:rgba(220,70,51,.55); }
+    .opt:active { transform:scale(.985); }
+    .opt.sel { border-color:var(--red); background:rgba(220,70,51,.12); }
+    .opt .ic { flex:0 0 38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:1.15rem; background:rgba(241,234,230,.06); }
+    .opt small { display:block; font-size:.78rem; font-weight:600; color:var(--dim); margin-top:.1rem; }
+    .back { display:inline-flex; align-items:center; gap:.3rem; margin-top:1.3rem; background:none; border:none; color:var(--dim); font:600 .86rem 'Inter',sans-serif; cursor:pointer; padding:.3rem 0; }
+
+    .result-ico { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; font-size:1.9rem; margin-bottom:1.2rem; }
+    .ok .result-ico { background:rgba(37,211,102,.14); }
+    .no .result-ico { background:rgba(241,234,230,.07); }
+    .summary { background:rgba(241,234,230,.045); border:1px solid var(--border); border-radius:14px; padding:1rem 1.1rem; margin:1.3rem 0 1.4rem; display:flex; flex-direction:column; gap:.45rem; font-size:.9rem; }
+    .summary div { display:flex; justify-content:space-between; gap:1rem; }
+    .summary span { color:var(--dim); }
+    .summary b { text-align:right; }
+    .link-out { display:block; text-align:center; margin-top:1rem; color:var(--cream); font-weight:700; font-size:.95rem; }
+    .alt { margin-top:1.6rem; padding-top:1.3rem; border-top:1px solid var(--border); font-size:.88rem; color:var(--dim); }
+    .alt a { color:var(--cream); font-weight:700; }
+
+    footer { margin-top:auto; padding-top:2.2rem; text-align:center; font-size:.72rem; color:rgba(241,234,230,.4); }
+    footer a { color:inherit; }
+    @media (min-width:700px) { .shell { padding-top:2.4rem; } }
+    @media (prefers-reduced-motion:reduce) { .step { animation:none; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a href="/" aria-label="Dooku"><img src="/img/logo-240.webp" alt="Dooku" width="98" height="28"></a>
+    <span class="gold-pill">🥇 Certificada Gold</span>
+  </header>
+
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- 0 · Intro -->
+  <section class="step active" data-step="intro">
+    <div class="kicker">Diagnóstico gratuito</div>
+    <h1>¿Tu cuenta de Mercado Libre puede <em>vender más?</em></h1>
+    <p class="lead">Respondé 3 preguntas y un especialista de Dooku analiza tu cuenta sin costo. Somos consultora <b>Certificada Gold</b> de Mercado Libre.</p>
+    <ul class="gets">
+      <li><span class="ck">✓</span><span><b>Publicaciones y posicionamiento:</b> qué te está frenando en las búsquedas.</span></li>
+      <li><span class="ck">✓</span><span><b>Product Ads:</b> si tu inversión publicitaria está rindiendo.</span></li>
+      <li><span class="ck">✓</span><span><b>Reputación y operación:</b> los puntos que más impactan en tus ventas.</span></li>
+    </ul>
+    <button class="btn" data-go="p1">Comenzar diagnóstico →</button>
+    <p class="meta-line">⏱ Te lleva 30 segundos</p>
+    <div class="proof">
+      <div><b><i>+</i>50</b><span>marcas acompañadas</span></div>
+      <div><b>15</b><span>rubros distintos</span></div>
+      <div><b>Gold</b><span>partner oficial de Mercado Libre</span></div>
+    </div>
+    <p class="brands">Trabajamos con marcas como <strong>Naif · Kuati · Victoria F · Howard · Benevia · Sol de Verano · Aitana</strong> y muchas más.</p>
+  </section>
+
+  <!-- P1 -->
+  <section class="step" data-step="p1">
+    <div class="kicker">Pregunta 1 de 3</div>
+    <h2>¿Tenés cuenta de vendedor en <em>Mercado Libre</em>?</h2>
+    <p class="hint">Una cuenta desde la que ya vendés productos.</p>
+    <div class="opts" data-q="p1">
+      <button class="opt" data-v="si"><span class="ic">✅</span>Sí, ya vendo en Mercado Libre</button>
+      <button class="opt" data-v="no"><span class="ic">🚫</span>No, todavía no vendo</button>
+    </div>
+    <button class="back" data-back>← Volver</button>
+  </section>
+
+  <!-- P2 -->
+  <section class="step" data-step="p2">
+    <div class="kicker">Pregunta 2 de 3</div>
+    <h2>¿Qué reputación tiene tu cuenta?</h2>
+    <p class="hint">La ves en tu perfil de vendedor, junto al termómetro.</p>
+    <div class="opts" data-q="p2">
+      <button class="opt" data-v="sin_mercadolider"><span class="ic">🌱</span>Sin MercadoLíder</button>
+      <button class="opt" data-v="mercadolider"><span class="ic">🏅</span>MercadoLíder</button>
+      <button class="opt" data-v="gold"><span class="ic">🥇</span>MercadoLíder Gold</button>
+      <button class="opt" data-v="platinum"><span class="ic">💎</span>MercadoLíder Platinum</button>
+    </div>
+    <button class="back" data-back>← Volver</button>
+  </section>
+
+  <!-- P3 -->
+  <section class="step" data-step="p3">
+    <div class="kicker">Pregunta 3 de 3</div>
+    <h2>¿Cuánto facturás por mes en <em>Mercado Libre</em>?</h2>
+    <p class="hint">Un promedio aproximado de los últimos meses.</p>
+    <div class="opts" data-q="p3">
+      <button class="opt" data-v="menos_6m"><span class="ic">📉</span>Menos de $6M</button>
+      <button class="opt" data-v="6m_10m"><span class="ic">📊</span>Entre $6M y $10M</button>
+      <button class="opt" data-v="10m_20m"><span class="ic">📈</span>Entre $10M y $20M</button>
+      <button class="opt" data-v="mas_20m"><span class="ic">🚀</span>Más de $20M</button>
+    </div>
+    <button class="back" data-back>← Volver</button>
+  </section>
+
+  <!-- Calificado -->
+  <section class="step ok" data-step="ok">
+    <div class="result-ico">🎯</div>
+    <h2>¡Tu cuenta califica para el <em>diagnóstico gratuito</em>!</h2>
+    <p class="hint">Escribinos por WhatsApp y un especialista te responde para coordinar el análisis de tu cuenta.</p>
+    <div class="summary" id="summary"></div>
+    <a class="btn wa" id="wa-btn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Hablar con un especialista
+    </a>
+    <p class="meta-line">Respondemos de lunes a viernes de 9 a 18 h.</p>
+  </section>
+
+  <!-- No calificado -->
+  <section class="step no" data-step="no">
+    <div class="result-ico">🙌</div>
+    <h2>¡Gracias por responder!</h2>
+    <p class="hint" id="no-msg"></p>
+    <a class="btn" href="https://www.dooku.com.ar/" id="no-link">Conocé Dooku →</a>
+    <div class="alt">Mientras tanto, en nuestro Instagram <a href="https://www.instagram.com/dooku.latam/" target="_blank" rel="noopener">@dooku.latam</a> compartimos tips gratis para vender más en Mercado Libre.</div>
+    <button class="back" data-restart>↺ Volver a empezar</button>
+  </section>
+
+  <footer>© 2026 Dooku · Consultora de eCommerce · <a href="/">dooku.com.ar</a></footer>
+</div>
+
+<script>
+(function () {
+  var WA = '5491166136416';
+  var LABELS = {
+    p2: { sin_mercadolider: 'Sin MercadoLíder', mercadolider: 'MercadoLíder', gold: 'MercadoLíder Gold', platinum: 'MercadoLíder Platinum' },
+    p3: { menos_6m: 'Menos de $6M por mes', '6m_10m': 'Entre $6M y $10M por mes', '10m_20m': 'Entre $10M y $20M por mes', mas_20m: 'Más de $20M por mes' }
+  };
+  var NIVEL = { mas_20m: 'A+', '10m_20m': 'A', '6m_10m': 'B' };
+  var ORDER = ['intro', 'p1', 'p2', 'p3'];
+  var PROGRESS = { intro: 0, p1: 25, p2: 55, p3: 85, ok: 100, no: 100 };
+
+  // ── Sesión + UTMs (se guardan para todo el recorrido) ──
+  var qs = new URLSearchParams(location.search);
+  var sid = sessionStorage.getItem('dk_sid');
+  if (!sid) { sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); sessionStorage.setItem('dk_sid', sid); }
+  var utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function (k) { if (qs.get(k)) utm[k] = qs.get(k).slice(0, 200); });
+  var answers = {}, history = ['intro'], current = 'intro', sentQualified = false;
+
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : undefined; }
+
+  // ── Envío al servidor (Supabase + API de conversiones). Nunca bloquea al usuario ──
+  function send(extra) {
+    var body = Object.assign({ session_id: sid, page_url: location.href, referrer: document.referrer || null, fbp: cookie('_fbp'), fbc: cookie('_fbc') }, utm, answers, extra || {});
+    try {
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function ga(ev, p) { try { gtag('event', ev, p || {}); } catch (e) {} }
+
+  function show(step) {
+    document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('active', s.dataset.step === step); });
+    var bar = document.querySelector('.progress');
+    bar.classList.toggle('on', step !== 'intro');
+    bar.querySelector('i').style.width = PROGRESS[step] + '%';
+    current = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function go(step) { history.push(step); show(step); }
+
+  function finishQualified() {
+    var nivel = NIVEL[answers.p3];
+    var rep = LABELS.p2[answers.p2], fac = LABELS.p3[answers.p3];
+    document.getElementById('summary').innerHTML =
+      '<div><span>Cuenta en Mercado Libre</span><b>Sí</b></div>' +
+      '<div><span>Reputación</span><b>' + rep + '</b></div>' +
+      '<div><span>Facturación</span><b>' + fac + '</b></div>';
+    var msg = 'Hola Dooku! Hice el diagnóstico en la web y quiero que analicen mi cuenta.\n\n' +
+      '• Reputación: ' + rep + '\n• Facturación: ' + fac + '\n\nRef: Nivel ' + nivel;
+    document.getElementById('wa-btn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    if (!sentQualified) {
+      sentQualified = true;
+      // Mismo event_id que la API de conversiones → Meta deduplica
+      if (window.fbq) fbq('trackCustom', 'LeadCalificado', { nivel: nivel, reputacion: answers.p2, facturacion: answers.p3 }, { eventID: 'lc-' + sid });
+      ga('lead_calificado', { nivel: nivel, reputacion: answers.p2, facturacion: answers.p3 });
+      send({ resultado: 'calificado' });
+    }
+    go('ok');
+  }
+  function finishNo(reason) {
+    document.getElementById('no-msg').textContent = reason === 'sin_cuenta'
+      ? 'Este diagnóstico está pensado para marcas que ya venden en Mercado Libre. Cuando des el primer paso, ¡acá vamos a estar para ayudarte a crecer!'
+      : 'Por ahora este diagnóstico está pensado para cuentas que facturan desde $6M por mes. Te invitamos a conocer más sobre cómo trabajamos.';
+    ga('lead_no_calificado', { motivo: reason });
+    send({ resultado: 'no_calificado' });
+    go('no');
+  }
+
+  // ── Eventos ──
+  document.querySelector('[data-go="p1"]').addEventListener('click', function () {
+    ga('diagnostico_inicio'); send({ paso: 'p1' }); go('p1');
+  });
+  document.querySelectorAll('.opts').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      group.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', o === b); });
+      var q = group.dataset.q, v = b.dataset.v;
+      answers[q] = v;
+      setTimeout(function () {
+        if (q === 'p1') { if (v === 'no') return finishNo('sin_cuenta'); send({ paso: 'p2' }); go('p2'); }
+        else if (q === 'p2') { send({ paso: 'p3' }); go('p3'); }
+        else if (q === 'p3') { if (v === 'menos_6m') return finishNo('facturacion'); finishQualified(); }
+      }, 220);
+    });
+  });
+  document.querySelectorAll('[data-back]').forEach(function (b) {
+    b.addEventListener('click', function () { history.pop(); show(history[history.length - 1] || 'intro'); });
+  });
+  document.querySelector('[data-restart]').addEventListener('click', function () {
+    answers = {}; sentQualified = false; history = ['intro'];
+    document.querySelectorAll('.opt.sel').forEach(function (o) { o.classList.remove('sel'); });
+    show('intro');
+  });
+  document.getElementById('wa-btn').addEventListener('click', function () {
+    if (window.fbq) fbq('track', 'Contact', { content_name: 'WhatsApp diagnóstico', nivel: NIVEL[answers.p3] });
+    ga('click_whatsapp_diagnostico', { nivel: NIVEL[answers.p3] });
+    send({ click_whatsapp: true });
+  });
+  document.getElementById('no-link').addEventListener('click', function () { send({ click_web: true }); });
+
+  // Registro de la visita
+  send({ paso: 'intro' });
+})();
+</script>
+</body>
+</html>
