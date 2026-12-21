@@ -272,7 +272,7 @@
       '<div><span>Ticket promedio</span><b>' + tic + '</b></div>' +
       '<div><span>SKUs</span><b>' + sku + '</b></div>';
     var msg = 'Hola Dooku! Hice el diagnóstico en la web y quiero que analicen mi cuenta.\n\n' +
-      '• Facturación: ' + fac + '\n• Reputación: ' + rep + '\n• Ticket promedio: ' + tic + '\n• SKUs: ' + sku + '\n\nRef: Nivel ' + nivel;
+      '• Facturación: ' + fac + '\n• Reputación: ' + rep + '\n• Ticket promedio: ' + tic + '\n• SKUs: ' + sku + '\n\nRef: Nivel ' + nivel + ' · #' + sid.replace(/-/g, '').slice(0, 5).toUpperCase();
     document.getElementById('wa-btn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     if (!sentQualified) {
       sentQualified = true;

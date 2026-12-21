@@ -1,4 +1,5 @@
-// Landing /diagnostico → guarda el avance del lead en Supabase y, si califica,
+// Landing /diagnostico → guarda el avance del lead en Supabase (tabla crm_leads_landing del CRM, migración
+// dooku-crm/supabase/migrations/2026-12-21_leads_landing.sql) y, si califica,
 // envía el evento LeadCalificado a la API de conversiones de Meta.
 //
 // Variables de entorno (Vercel → dooku-web → Settings → Environment Variables):
@@ -33,7 +34,7 @@ function nivelDe(p1, p3) {
 async function guardarSupabase(row) {
   const { SUPABASE_URL, SUPABASE_SERVICE_KEY } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) return 'skip';
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/landing_leads?on_conflict=session_id`, {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/crm_leads_landing?on_conflict=session_id`, {
     method: 'POST',
     headers: {
       apikey: SUPABASE_SERVICE_KEY,
