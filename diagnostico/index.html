@@ -141,23 +141,9 @@
     <button class="back" data-back>← Volver</button>
   </section>
 
-  <!-- P2 -->
-  <section class="step" data-step="p2">
-    <div class="kicker">Pregunta 2 de 5</div>
-    <h2>¿Qué reputación tiene tu cuenta?</h2>
-    <p class="hint">La ves en tu perfil de vendedor, junto al termómetro.</p>
-    <div class="opts" data-q="p2">
-      <button class="opt" data-v="sin_mercadolider"><span class="ic">🌱</span>Sin MercadoLíder</button>
-      <button class="opt" data-v="mercadolider"><span class="ic">🏅</span>MercadoLíder</button>
-      <button class="opt" data-v="gold"><span class="ic">🥇</span>MercadoLíder Gold</button>
-      <button class="opt" data-v="platinum"><span class="ic">💎</span>MercadoLíder Platinum</button>
-    </div>
-    <button class="back" data-back>← Volver</button>
-  </section>
-
   <!-- P3 -->
   <section class="step" data-step="p3">
-    <div class="kicker">Pregunta 3 de 5</div>
+    <div class="kicker">Pregunta 2 de 5</div>
     <h2>¿Cuánto facturás por mes en <em>Mercado Libre</em>?</h2>
     <p class="hint">Un promedio aproximado de los últimos meses.</p>
     <div class="opts" data-q="p3">
@@ -165,6 +151,20 @@
       <button class="opt" data-v="6m_10m"><span class="ic">📊</span>Entre $6M y $10M</button>
       <button class="opt" data-v="10m_20m"><span class="ic">📈</span>Entre $10M y $20M</button>
       <button class="opt" data-v="mas_20m"><span class="ic">🚀</span>Más de $20M</button>
+    </div>
+    <button class="back" data-back>← Volver</button>
+  </section>
+
+  <!-- P2 -->
+  <section class="step" data-step="p2">
+    <div class="kicker">Pregunta 3 de 5</div>
+    <h2>¿Qué reputación tiene tu cuenta?</h2>
+    <p class="hint">La ves en tu perfil de vendedor, junto al termómetro.</p>
+    <div class="opts" data-q="p2">
+      <button class="opt" data-v="sin_mercadolider"><span class="ic">🌱</span>Sin MercadoLíder</button>
+      <button class="opt" data-v="mercadolider"><span class="ic">🏅</span>MercadoLíder</button>
+      <button class="opt" data-v="gold"><span class="ic">🥇</span>MercadoLíder Gold</button>
+      <button class="opt" data-v="platinum"><span class="ic">💎</span>MercadoLíder Platinum</button>
     </div>
     <button class="back" data-back>← Volver</button>
   </section>
@@ -231,7 +231,7 @@
     p5: { '10_50': 'Entre 10 y 50', '50_200': 'Entre 50 y 200', mas_200: 'Más de 200' }
   };
   var NIVEL = { mas_20m: 'A+', '10m_20m': 'A', '6m_10m': 'B' };
-  var PROGRESS = { intro: 0, p1: 15, p2: 35, p3: 55, p4: 72, p5: 88, ok: 100, no: 100 };
+  var PROGRESS = { intro: 0, p1: 15, p3: 35, p2: 55, p4: 72, p5: 88, ok: 100, no: 100 };
 
   // ── Sesión + UTMs (se guardan para todo el recorrido) ──
   var qs = new URLSearchParams(location.search);
@@ -267,12 +267,12 @@
     var rep = LABELS.p2[answers.p2], fac = LABELS.p3[answers.p3], tic = LABELS.p4[answers.p4], sku = LABELS.p5[answers.p5];
     document.getElementById('summary').innerHTML =
       '<div><span>Cuenta en Mercado Libre</span><b>Sí</b></div>' +
-      '<div><span>Reputación</span><b>' + rep + '</b></div>' +
       '<div><span>Facturación</span><b>' + fac + '</b></div>' +
+      '<div><span>Reputación</span><b>' + rep + '</b></div>' +
       '<div><span>Ticket promedio</span><b>' + tic + '</b></div>' +
       '<div><span>SKUs</span><b>' + sku + '</b></div>';
     var msg = 'Hola Dooku! Hice el diagnóstico en la web y quiero que analicen mi cuenta.\n\n' +
-      '• Reputación: ' + rep + '\n• Facturación: ' + fac + '\n• Ticket promedio: ' + tic + '\n• SKUs: ' + sku + '\n\nRef: Nivel ' + nivel;
+      '• Facturación: ' + fac + '\n• Reputación: ' + rep + '\n• Ticket promedio: ' + tic + '\n• SKUs: ' + sku + '\n\nRef: Nivel ' + nivel;
     document.getElementById('wa-btn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     if (!sentQualified) {
       sentQualified = true;
@@ -303,9 +303,9 @@
       var q = group.dataset.q, v = b.dataset.v;
       answers[q] = v;
       setTimeout(function () {
-        if (q === 'p1') { if (v === 'no') return finishNo('sin_cuenta'); send({ paso: 'p2' }); go('p2'); }
-        else if (q === 'p2') { send({ paso: 'p3' }); go('p3'); }
-        else if (q === 'p3') { if (v === 'menos_6m') return finishNo('facturacion'); send({ paso: 'p4' }); go('p4'); }
+        if (q === 'p1') { if (v === 'no') return finishNo('sin_cuenta'); send({ paso: 'p3' }); go('p3'); }
+        else if (q === 'p3') { if (v === 'menos_6m') return finishNo('facturacion'); send({ paso: 'p2' }); go('p2'); }
+        else if (q === 'p2') { send({ paso: 'p4' }); go('p4'); }
         else if (q === 'p4') { send({ paso: 'p5' }); go('p5'); }
         else if (q === 'p5') { finishQualified(); }
       }, 220);
