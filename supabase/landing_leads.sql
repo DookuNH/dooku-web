@@ -12,6 +12,8 @@ create table if not exists public.landing_leads (
     p1_cuenta       text check (p1_cuenta in ('si', 'no')),
     p2_reputacion   text check (p2_reputacion in ('sin_mercadolider', 'mercadolider', 'gold', 'platinum')),
     p3_facturacion  text check (p3_facturacion in ('menos_6m', '6m_10m', '10m_20m', 'mas_20m')),
+    p4_ticket       text check (p4_ticket in ('20k_45k', '45k_80k', 'mas_80k')),
+    p5_skus         text check (p5_skus in ('10_50', '50_200', 'mas_200')),
     nivel           text check (nivel in ('A+', 'A', 'B', 'no_calificado')),
     click_whatsapp  boolean not null default false,
     click_web       boolean not null default false,
@@ -34,7 +36,7 @@ alter table public.landing_leads enable row level security;
 
 -- Vista rápida: leads calificados ordenados por prioridad
 create or replace view public.landing_leads_calificados with (security_invoker = true) as
-select created_at, nivel, p2_reputacion, p3_facturacion, click_whatsapp,
+select created_at, nivel, p2_reputacion, p3_facturacion, p4_ticket, p5_skus, click_whatsapp,
        utm_campaign, utm_content, utm_term
 from public.landing_leads
 where nivel in ('A+', 'A', 'B')

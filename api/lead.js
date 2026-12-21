@@ -14,7 +14,9 @@ const crypto = require('crypto');
 const P1 = ['si', 'no'];
 const P2 = ['sin_mercadolider', 'mercadolider', 'gold', 'platinum'];
 const P3 = ['menos_6m', '6m_10m', '10m_20m', 'mas_20m'];
-const PASOS = ['intro', 'p1', 'p2', 'p3'];
+const P4 = ['20k_45k', '45k_80k', 'mas_80k'];
+const P5 = ['10_50', '50_200', 'mas_200'];
+const PASOS = ['intro', 'p1', 'p2', 'p3', 'p4', 'p5'];
 const NIVEL = { mas_20m: 'A+', '10m_20m': 'A', '6m_10m': 'B' };
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
 
@@ -45,7 +47,7 @@ async function guardarSupabase(row) {
   return r.status;
 }
 
-async function enviarCapi({ sid, nivel, p2, p3, url, ip, ua, fbp, fbc }) {
+async function enviarCapi({ sid, nivel, p2, p3, p4, p5, url, ip, ua, fbp, fbc }) {
   const { META_PIXEL_ID, META_CAPI_TOKEN, META_TEST_EVENT_CODE } = process.env;
   if (!META_PIXEL_ID || !META_CAPI_TOKEN) return 'skip';
   const payload = {
@@ -61,7 +63,7 @@ async function enviarCapi({ sid, nivel, p2, p3, url, ip, ua, fbp, fbc }) {
         fbp, fbc,
         external_id: crypto.createHash('sha256').update(sid).digest('hex'),
       },
-      custom_data: { nivel, reputacion: p2, facturacion: p3 },
+      custom_data: { nivel, reputacion: p2, facturacion: p3, ticket: p4, skus: p5 },
     }],
   };
   if (META_TEST_EVENT_CODE) payload.test_event_code = META_TEST_EVENT_CODE;
@@ -82,7 +84,7 @@ module.exports = async (req, res) => {
   const sid = str(b.session_id, 64);
   if (!sid || !/^[\w-]{8,64}$/.test(sid)) return res.status(400).json({ ok: false });
 
-  const p1 = pick(b.p1, P1), p2 = pick(b.p2, P2), p3 = pick(b.p3, P3);
+  const p1 = pick(b.p1, P1), p2 = pick(b.p2, P2), p3 = pick(b.p3, P3), p4 = pick(b.p4, P4), p5 = pick(b.p5, P5);
   const nivel = nivelDe(p1, p3);
   const ip = str((req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0], 64);
   const ua = str(req.headers['user-agent'], 400);
@@ -90,8 +92,8 @@ module.exports = async (req, res) => {
   // Solo se mandan las columnas que llegan: el upsert no pisa lo ya guardado
   const row = { session_id: sid, updated_at: new Date().toISOString() };
   const set = (k, v) => { if (v !== undefined) row[k] = v; };
-  set('p1_cuenta', p1); set('p2_reputacion', p2); set('p3_facturacion', p3); set('nivel', nivel);
-  set('ultimo_paso', pick(b.paso, PASOS) || (nivel ? 'resultado' : undefined));
+  set('p1_cuenta', p1); set('p2_reputacion', p2); set('p3_facturacion', p3); set('p4_ticket', p4); set('p5_skus', p5); set('nivel', nivel);
+  set('ultimo_paso', pick(b.paso, PASOS) || (b.resultado || b.click_whatsapp || b.click_web ? 'resultado' : undefined));
   if (b.click_whatsapp === true) row.click_whatsapp = true;
   if (b.click_web === true) row.click_web = true;
   UTM.forEach((k) => set(k, str(b[k], 200)));
@@ -105,7 +107,7 @@ module.exports = async (req, res) => {
 
   const tareas = [guardarSupabase(row)];
   if (b.resultado === 'calificado' && ['A+', 'A', 'B'].includes(nivel)) {
-    tareas.push(enviarCapi({ sid, nivel, p2, p3, url: row.page_url, ip, ua, fbp, fbc }));
+    tareas.push(enviarCapi({ sid, nivel, p2, p3, p4, p5, url: row.page_url, ip, ua, fbp, fbc }));
   }
   const out = await Promise.allSettled(tareas);
   res.status(200).json({ ok: true, nivel: nivel || null, r: out.map((o) => o.value ?? 'err') });
