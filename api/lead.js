@@ -5,7 +5,7 @@
 // Variables de entorno (Vercel → dooku-web → Settings → Environment Variables):
 //   SUPABASE_URL           https://xxxx.supabase.co
 //   SUPABASE_SERVICE_KEY   service_role key del proyecto (nunca en el front)
-//   META_PIXEL_ID          990227897313278
+//   META_PIXEL_ID          1575748657450088
 //   META_CAPI_TOKEN        token de la API de conversiones (Events Manager → Configuración)
 //   META_TEST_EVENT_CODE   opcional, para probar en "Eventos de prueba"
 // Si falta alguna, esa parte simplemente no se ejecuta.
