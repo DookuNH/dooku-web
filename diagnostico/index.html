@@ -53,10 +53,12 @@
     h1 { font-size:clamp(2rem,8vw,2.7rem); font-weight:900; line-height:1.06; letter-spacing:-.025em; margin-bottom:1rem; }
     h1 em, h2 em { font-style:normal; color:var(--red); }
     h2 { font-size:clamp(1.45rem,6vw,1.85rem); font-weight:900; line-height:1.15; letter-spacing:-.02em; margin-bottom:.5rem; }
-    .lead { color:var(--dim); font-size:1.02rem; margin-bottom:1.6rem; }
+    .lead { color:var(--dim); font-size:1.02rem; margin-bottom:1.4rem; }
+    .q1 h2 { font-size:clamp(1.2rem,5vw,1.45rem); margin-bottom:1rem; }
+    .q1 .kicker { margin-bottom:.4rem; }
     .hint { color:var(--dim); font-size:.9rem; margin-bottom:1.4rem; }
 
-    .gets { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.8rem; }
+    .gets { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-top:1.8rem; }
     .gets li { display:flex; gap:.75rem; align-items:flex-start; font-size:.94rem; }
     .gets b { font-weight:800; }
     .gets .ck { flex:0 0 24px; height:24px; border-radius:8px; display:grid; place-items:center; background:rgba(220,70,51,.16); color:var(--red); font-size:.8rem; font-weight:900; margin-top:.05rem; }
@@ -107,38 +109,33 @@
     <span class="gold-pill">🥇 Certificada Gold</span>
   </header>
 
-  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="progress on" aria-hidden="true"><i style="width:10%"></i></div>
 
-  <!-- 0 · Intro -->
+  <!-- Portada + P1 (sin botón previo: el lead responde apenas entra) -->
   <section class="step active" data-step="intro">
     <div class="kicker">Diagnóstico gratuito</div>
     <h1>¿Tu cuenta de Mercado Libre puede <em>vender más?</em></h1>
-    <p class="lead">Respondé 5 preguntas rápidas y un especialista de Dooku analiza tu cuenta sin costo. Somos consultora <b>Certificada Gold</b> de Mercado Libre.</p>
-    <ul class="gets">
-      <li><span class="ck">✓</span><span><b>Publicaciones y posicionamiento:</b> qué te está frenando en las búsquedas.</span></li>
-      <li><span class="ck">✓</span><span><b>Product Ads:</b> si tu inversión publicitaria está rindiendo.</span></li>
-      <li><span class="ck">✓</span><span><b>Reputación y operación:</b> los puntos que más impactan en tus ventas.</span></li>
-    </ul>
-    <button class="btn" data-go="p1">Comenzar diagnóstico →</button>
-    <p class="meta-line">⏱ Te lleva menos de 1 minuto</p>
+    <p class="lead">Respondé 5 preguntas rápidas y un especialista analiza tu cuenta sin costo.</p>
+    <div class="q1">
+      <div class="kicker">Pregunta 1 de 5</div>
+      <h2>¿Tenés cuenta de vendedor en Mercado Libre?</h2>
+      <div class="opts" data-q="p1">
+        <button class="opt" data-v="si"><span class="ic">✅</span>Sí, ya vendo en Mercado Libre</button>
+        <button class="opt" data-v="no"><span class="ic">🚫</span>No, todavía no vendo</button>
+      </div>
+      <p class="meta-line">⏱ Te lleva menos de 1 minuto</p>
+    </div>
     <div class="proof">
       <div><b><i>+</i>50</b><span>marcas acompañadas</span></div>
       <div><b>15</b><span>rubros distintos</span></div>
       <div><b>Gold</b><span>partner oficial de Mercado Libre</span></div>
     </div>
     <p class="brands">Trabajamos con marcas como <strong>Naif · Kuati · Victoria F · Howard · Benevia · Sol de Verano · Aitana</strong> y muchas más.</p>
-  </section>
-
-  <!-- P1 -->
-  <section class="step" data-step="p1">
-    <div class="kicker">Pregunta 1 de 5</div>
-    <h2>¿Tenés cuenta de vendedor en <em>Mercado Libre</em>?</h2>
-    <p class="hint">Una cuenta desde la que ya vendés productos.</p>
-    <div class="opts" data-q="p1">
-      <button class="opt" data-v="si"><span class="ic">✅</span>Sí, ya vendo en Mercado Libre</button>
-      <button class="opt" data-v="no"><span class="ic">🚫</span>No, todavía no vendo</button>
-    </div>
-    <button class="back" data-back>← Volver</button>
+    <ul class="gets">
+      <li><span class="ck">✓</span><span><b>Publicaciones y posicionamiento:</b> qué te está frenando en las búsquedas.</span></li>
+      <li><span class="ck">✓</span><span><b>Product Ads:</b> si tu inversión publicitaria está rindiendo.</span></li>
+      <li><span class="ck">✓</span><span><b>Reputación y operación:</b> los puntos que más impactan en tus ventas.</span></li>
+    </ul>
   </section>
 
   <!-- P3 -->
@@ -231,7 +228,7 @@
     p5: { '10_50': 'Entre 10 y 50', '50_200': 'Entre 50 y 200', mas_200: 'Más de 200' }
   };
   var NIVEL = { mas_60m: 'A+', '20m_60m': 'A', '6m_20m': 'B' };
-  var PROGRESS = { intro: 0, p1: 15, p3: 35, p2: 55, p4: 72, p5: 88, ok: 100, no: 100 };
+  var PROGRESS = { intro: 10, p3: 35, p2: 55, p4: 72, p5: 88, ok: 100, no: 100 };
 
   // ── Sesión + UTMs (se guardan para todo el recorrido) ──
   var qs = new URLSearchParams(location.search);
@@ -255,7 +252,6 @@
   function show(step) {
     document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('active', s.dataset.step === step); });
     var bar = document.querySelector('.progress');
-    bar.classList.toggle('on', step !== 'intro');
     bar.querySelector('i').style.width = PROGRESS[step] + '%';
     current = step;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -293,9 +289,6 @@
   }
 
   // ── Eventos ──
-  document.querySelector('[data-go="p1"]').addEventListener('click', function () {
-    ga('diagnostico_inicio'); send({ paso: 'p1' }); go('p1');
-  });
   document.querySelectorAll('.opts').forEach(function (group) {
     group.addEventListener('click', function (e) {
       var b = e.target.closest('.opt'); if (!b) return;
@@ -303,7 +296,7 @@
       var q = group.dataset.q, v = b.dataset.v;
       answers[q] = v;
       setTimeout(function () {
-        if (q === 'p1') { if (v === 'no') return finishNo('sin_cuenta'); send({ paso: 'p3' }); go('p3'); }
+        if (q === 'p1') { ga('diagnostico_inicio'); if (v === 'no') return finishNo('sin_cuenta'); send({ paso: 'p3' }); go('p3'); }
         else if (q === 'p3') { if (v === 'menos_6m') return finishNo('facturacion'); send({ paso: 'p2' }); go('p2'); }
         else if (q === 'p2') { send({ paso: 'p4' }); go('p4'); }
         else if (q === 'p4') { send({ paso: 'p5' }); go('p5'); }
